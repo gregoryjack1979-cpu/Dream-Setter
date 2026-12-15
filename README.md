@@ -13,7 +13,7 @@ Static files, no build step. Upload the folder contents to the web host's docume
 | `site.js` | Mobile menu, applies `site-config.js`, contact form submit. |
 | `model.js` | Calculator math (unchanged from the verified October 19 build). |
 | `app.js` | Calculator UI: three steps, results, copy/download (unchanged from the verified October 19 build). |
-| `privacy/index.html`, `terms/index.html` | Privacy Policy (dreamsetter.net/privacy) and Terms of Service with SMS Terms (dreamsetter.net/terms). They hold the text-message language that Twilio and carriers check for A2P 10DLC registration; keep the carrier sentence in the privacy policy word for word. Have an attorney review. |
+| `privacy/index.html`, `terms/index.html` | Privacy Policy (dreamsetter.net/privacy) and Terms of Service with SMS Terms (dreamsetter.net/terms). They hold the text-message language that Twilio and carriers check for A2P 10DLC registration; their wording matches go.dreamsetter.net/privacy and /terms, which Twilio reviewed. Have an attorney review. |
 | `privacy.html`, `terms.html` | Forward old links to the two pages above. |
 | `assets/` | Badge logo, favicons, Apple touch icon, social preview image. |
 
@@ -30,7 +30,7 @@ Static files, no build step. Upload the folder contents to the web host's docume
 
 ## Business identity on the site
 
-Legal entity: **Dream Setter Inc.**, Missouri corporation. The site shows Bridgeton, Missouri as the location and support@dreamsetter.net as the support email. The state filing and IRS notice list 1040 Pike St, Saint Charles, MO 63301, so make sure the Twilio brand registration and the site agree. The EIN is never published on the site.
+Legal entity: **Dream Setter, Inc.**, Missouri corporation, 1040 Pike St, Saint Charles, MO 63301 (the address on the IRS CP 575 and the Twilio registration). Support: support@dreamsetter.net, 1-800-360-2182. The /privacy and /terms pages copy the wording of go.dreamsetter.net/privacy and /terms, which Twilio reviewed; change both sites together. The EIN is never published on the site.
 
 The contact form includes a required SMS-consent checkbox. The form posts `smsConsent: "yes"` with the other fields, so the CRM can record consent. Keep that checkbox and the policy links; phone-number registration (A2P 10DLC) reviewers check for them.
 
