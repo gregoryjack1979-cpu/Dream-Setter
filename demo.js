@@ -8,6 +8,9 @@
   const $ = (id) => document.getElementById(id);
   const form = $('demo-form'), status = $('df-status'), submit = $('df-submit');
   const fallback = 'Please call us at ' + cfg.phone + ' or email ' + cfg.email + '.';
+  const CONSENT_VERSION = '2026-12-v1';
+  let consentTickedAt = '';
+  $('df-sms').addEventListener('change', (e) => { consentTickedAt = e.target.checked ? new Date().toISOString() : ''; });
 
   /* Option 1: embed the GHL form */
   const formId = String(cfg.ghlFormId || '').trim().replace(/^.*\/widget\/form\//, '').replace(/[^A-Za-z0-9_-]/g, '');
@@ -47,7 +50,9 @@
       email: d.email, phone: d.phone, ds_spend_range: d.ds_spend_range || '', message: d.message || '',
       sms_consent: consent ? 'yes' : 'no',
       sms_consent_text: consent ? $('df-sms-text').textContent.replace(/\s+/g, ' ').trim() : '',
-      consent_timestamp: new Date().toISOString(),
+      sms_consent_version: consent ? CONSENT_VERSION : '',
+      consent_timestamp: consent ? (consentTickedAt || new Date().toISOString()) : '',
+      submitted_at: new Date().toISOString(),
       source: 'dreamsetter.net Book a Demo', page_url: location.href
     };
     submit.disabled = true; status.textContent = 'Sending…'; status.className = 'form-status';
@@ -60,7 +65,7 @@
         /* The browser blocked reading the reply (CORS): send as a simple form post instead. */
         await fetch(endpoint, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
       }
-      form.reset();
+      form.reset(); consentTickedAt = '';
       status.textContent = 'Thanks! We got your request and will contact you to set up your demo.';
       status.className = 'form-status ok';
     } catch (err) {

@@ -15,7 +15,7 @@ Static files, no build step. Upload the folder contents to the web host's docume
 | `app.js` | Calculator UI: three steps, results, copy/download (unchanged from the verified October 19 build). |
 | `privacy/index.html`, `terms/index.html` | Privacy Policy (dreamsetter.net/privacy) and Terms of Service with SMS Terms (dreamsetter.net/terms). They hold the text-message language that Twilio and carriers check for A2P 10DLC registration; their wording matches go.dreamsetter.net/privacy and /terms, which Twilio reviewed. Have an attorney review. |
 | `privacy.html`, `terms.html` | Forward old links to the two pages above. |
-| `book-a-demo/index.html`, `demo.js` | Book a Demo page (dreamsetter.net/book-a-demo) with the SMS opt-in form Twilio checks. The SMS box is unticked and optional; keep its wording exact. Submissions reach GoHighLevel through `demoFormEndpoint` (GHL Inbound Webhook) or `ghlFormId` (embedded GHL form) in `site-config.js`. Until one is set, the form asks people to call or email. |
+| `book-a-demo/index.html`, `demo.js` | Book a Demo page (dreamsetter.net/book-a-demo) with the SMS opt-in form Twilio checks. The SMS box is unticked and optional; keep its wording exact. Submissions reach GoHighLevel through `demoFormEndpoint` (GHL Inbound Webhook) or `ghlFormId` (embedded GHL form) in `site-config.js`. Until one is set, the form asks people to call or email. Any https webhook works, including a Make webhook (the Bathroom Excellence pattern). Each lead carries sms_consent yes/no, the exact consent wording, its version and the time the box was ticked. |
 | `assets/` | Badge logo, favicons, Apple touch icon, social preview image. |
 
 ## Before launch
