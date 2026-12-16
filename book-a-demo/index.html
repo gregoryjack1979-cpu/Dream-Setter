@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b12">
+<title>Book a Demo — Dream Setter</title>
+<meta name="description" content="Book a demo of Dream Setter, the AI appointment setter from Dream Setter, Inc., 1040 Pike St, Saint Charles, MO 63301.">
+<link rel="canonical" href="https://dreamsetter.net/book-a-demo/">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script src="/site-config.js" defer></script>
+<script src="/demo.js" defer></script>
+</head>
+<body class="no-dock demo-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="brand" aria-label="Dream Setter home">
+      <img src="/assets/dreamsetter-logo.jpg" width="1320" height="664" alt="" class="brand-badge" aria-hidden="true">
+      <span class="brand-text">Dream<i aria-hidden="true">◆</i>Setter<small>Thick Skin ◆ Smart Calls</small></span>
+    </a>
+    <a href="tel:+18003602182" class="header-call"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="header-call-text">Call 1-800-360-2182</span></a>
+    <nav class="site-nav legal-nav" aria-label="Main">
+      <a href="/" class="nav-back">← Back to site</a>
+      <a href="/book-a-demo/" class="button primary nav-cta" aria-current="page">Book a Demo</a>
+    </nav>
+  </div>
+  <div class="stripe" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+<section class="demo">
+  <div class="wrap demo-grid">
+    <div class="demo-copy">
+      <p class="eyebrow">Dream Setter, Inc.</p>
+      <h1>Book a Demo</h1>
+      <p class="section-copy">See how Dream Setter calls your leads, follows your script, and books appointments on your calendar. Fill out the form and we’ll contact you to set up a time.</p>
+      <ul class="contact-points">
+        <li><span class="contact-label">Call us</span><a href="tel:+18003602182" class="contact-value">1-800-360-2182</a></li>
+        <li><span class="contact-label">Email</span><a href="mailto:support@dreamsetter.net" class="contact-value">support@dreamsetter.net</a></li>
+        <li><span class="contact-label">Address</span><span class="contact-value contact-address">Dream Setter, Inc.<br>1040 Pike St, Saint Charles, MO 63301</span></li>
+      </ul>
+    </div>
+
+    <div class="demo-form-wrap">
+      <!-- ================================================================
+           GHL FORM EMBED SPOT — "DS Book a Demo"
+           To show the GoHighLevel form here instead of the form below,
+           set ghlFormId in /site-config.js. demo.js then places the GHL
+           iframe in this box and hides the form below.
+           The GHL form must use the same fields and the same SMS consent
+           wording, with the SMS box unticked and NOT required.
+           ================================================================ -->
+      <div id="ghl-form-slot" class="ghl-form-slot" hidden></div>
+
+      <form class="contact-form demo-form" id="demo-form" novalidate>
+        <div class="form-row two">
+          <div><label for="df-first">First name</label><input id="df-first" name="first_name" type="text" autocomplete="given-name" required></div>
+          <div><label for="df-last">Last name</label><input id="df-last" name="last_name" type="text" autocomplete="family-name" required></div>
+        </div>
+        <div class="form-row">
+          <label for="df-business">Business name</label>
+          <input id="df-business" name="company_name" type="text" autocomplete="organization" required>
+        </div>
+        <div class="form-row">
+          <label for="df-email">Business email</label>
+          <input id="df-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-row">
+          <label for="df-phone">Mobile phone</label>
+          <input id="df-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <div class="form-row">
+          <label for="df-spend">Monthly lead spend <span class="optional">(optional)</span></label>
+          <select id="df-spend" name="ds_spend_range">
+            <option value="">Select your monthly spend</option>
+            <option>Under $10,000</option>
+            <option>$10,000-$14,999</option>
+            <option>$15,000-$24,999</option>
+            <option>$25,000-$49,999</option>
+            <option>$50,000-$99,999</option>
+            <option>$100,000 or more</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="df-message">Message <span class="optional">(optional)</span></label>
+          <textarea id="df-message" name="message" rows="3"></textarea>
+        </div>
+        <div class="form-row consent">
+          <input id="df-sms" name="sms_consent" type="checkbox" value="yes">
+          <label for="df-sms" id="df-sms-text">By checking this box, I agree to receive text messages from Dream Setter Inc at the mobile number provided about my demo request, appointment reminders and account updates. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. View our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>.</label>
+        </div>
+        <button type="submit" class="button primary" id="df-submit">Submit</button>
+        <p class="form-terms">By submitting, you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>
+        <p class="form-status" id="df-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-text">Dream<i aria-hidden="true">◆</i>Setter<small>Thick Skin ◆ Smart Calls</small></span>
+      <p>AI appointment setting for businesses that buy leads.</p>
+      <p class="footer-call">Questions before you sign up? Call <a href="tel:+18003602182">1-800-360-2182</a></p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/#how-it-works">How it works</a>
+      <a href="/#calculator">Your numbers</a>
+      <a href="/book-a-demo/">Book a Demo</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Service</a>
+    </nav>
+    <div class="footer-meta">
+      <p>© 2026 Dream Setter, Inc. · Saint Charles, Missouri · dreamsetter.net</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

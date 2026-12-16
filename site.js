@@ -2,7 +2,7 @@
    Calculator behaviour lives in app.js / model.js. */
 (function () {
   'use strict';
-  const cfg = Object.assign({ bookingUrl: '', phone: '', email: '', formEndpoint: '' }, window.DreamSetterConfig || {});
+  const cfg = Object.assign({ bookingUrl: '', phone: '', email: '' }, window.DreamSetterConfig || {});
   const $ = (id) => document.getElementById(id);
 
   /* ---- Mobile navigation ---- */
@@ -22,44 +22,12 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* ---- Contact details from site-config.js ---- */
-  let anyContact = false;
-  if (/^https:\/\//i.test(cfg.bookingUrl)) {
-    $('booking-link').href = cfg.bookingUrl; $('contact-booking').hidden = false; anyContact = true;
-    document.querySelectorAll('a.button[href="#contact"]').forEach((a) => { a.href = cfg.bookingUrl; a.target = '_blank'; a.rel = 'noopener'; });
-  }
+  if (/^https:\/\//i.test(cfg.bookingUrl)) { $('booking-link').href = cfg.bookingUrl; $('contact-booking').hidden = false; }
   if (cfg.phone) {
     const digits = cfg.phone.replace(/[^\d+]/g, '');
     const link = $('phone-link'); link.href = 'tel:' + (digits.startsWith('+') ? digits : '+1' + digits.replace(/^1/, '')); link.textContent = cfg.phone;
-    $('contact-phone').hidden = false; anyContact = true;
   }
-  if (cfg.email) {
-    const link = $('email-link'); link.href = 'mailto:' + cfg.email; link.textContent = cfg.email;
-    $('contact-email').hidden = false; anyContact = true;
-  }
-  const form = $('contact-form');
-  if (/^https:\/\//i.test(cfg.formEndpoint)) { form.hidden = false; anyContact = true; }
-  $('contact-pending').hidden = anyContact;
-  document.querySelector('.contact-grid').classList.toggle('no-form', form.hidden);
-
-  /* ---- Contact form (posts JSON to the configured endpoint) ---- */
-  const status = $('cf-status'), submit = $('cf-submit');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    const data = Object.fromEntries(new FormData(form).entries());
-    data.source = 'dreamsetter.net contact form';
-    data.page = location.href;
-    submit.disabled = true; status.textContent = 'Sending…'; status.className = 'form-status';
-    try {
-      const res = await fetch(cfg.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      form.reset();
-      status.textContent = 'Thanks. We’ll reach out shortly to set up your demo.'; status.className = 'form-status ok';
-    } catch (err) {
-      status.textContent = 'That didn’t go through. Please try again' + (cfg.email ? ' or email ' + cfg.email + '.' : '.');
-      status.className = 'form-status error';
-    } finally { submit.disabled = false; }
-  });
+  if (cfg.email) { const link = $('email-link'); link.href = 'mailto:' + cfg.email; link.textContent = cfg.email; }
 
   /* ---- Footer year ---- */
   $('year').textContent = String(new Date().getFullYear());
