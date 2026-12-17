@@ -6,20 +6,14 @@
   phone             Display format, e.g. "1-800-360-2182". Call only; the tel: link is built automatically.
   email             Customer-facing support address.
 
-  Book a Demo page (dreamsetter.net/book-a-demo) — how submissions reach GoHighLevel.
-  Fill in ONE of these two:
-
-  demoFormEndpoint  GHL workflow "Inbound Webhook" trigger URL (https://services.leadconnectorhq.com/hooks/...).
-                    The page's own form posts to it. Keeps the exact consent wording shown on the page.
-  ghlFormId         ID of the GHL form "DS Book a Demo" (the part after /widget/form/ in its share link).
-                    When set, the GHL form is embedded in place of the page's own form, so that GHL form
-                    must carry the same fields and the same consent wording, with the SMS box unticked
-                    and not required.
+  Book a Demo page (dreamsetter.net/book-a-demo):
+  demoFormEndpoint  Leave empty: on submit the page opens the visitor's email app with the request
+                    and the SMS consent answer, addressed to the email above. Optional: an https
+                    webhook URL to post the same data to instead.
 */
 window.DreamSetterConfig = {
   bookingUrl: "",
   phone: "1-800-360-2182",
   email: "support@dreamsetter.net",
-  demoFormEndpoint: "",
-  ghlFormId: ""
+  demoFormEndpoint: ""
 };
