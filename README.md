@@ -16,6 +16,7 @@ Static files, no build step. Upload the folder contents to the web host's docume
 | `privacy/index.html`, `terms/index.html` | Privacy Policy (dreamsetter.net/privacy) and Terms of Service with SMS Terms (dreamsetter.net/terms). They hold the text-message language that Twilio and carriers check for A2P 10DLC registration; their wording matches go.dreamsetter.net/privacy and /terms, which Twilio reviewed. Have an attorney review. |
 | `privacy.html`, `terms.html` | Forward old links to the two pages above. |
 | `book-a-demo/index.html`, `demo.js` | Book a Demo page (dreamsetter.net/book-a-demo) with the SMS opt-in form Twilio checks. The SMS box is unchecked and optional; keep its wording exact. On submit the page opens the visitor's email app with the request and the consent answer (yes/no, wording, time) addressed to support@dreamsetter.net. Setting `demoFormEndpoint` in `site-config.js` posts to a webhook instead. Opt-in screenshots: `/sms-optin.png`, `/sms-optin-mobile.png`. |
+| `credit-review/index.html` | Post-booking credits page for people who already booked a meeting (dreamsetter.net/credit-review, noindex). From Jack's Dec 22 handoff (source version 2); keep the 8% / $10,000 callout, Review / Request / Track and "Keep the meeting" copy. Add Jack's welcome video in `DREAM_SETTER_CONFIG` near the bottom (HTTPS MP4, or YouTube/Vimeo embed URL with type `embed`). Leave `meetingLink` blank unless one link suits every visitor. |
 | `assets/` | Badge logo, favicons, Apple touch icon, social preview image. |
 
 ## Before launch
