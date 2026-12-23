@@ -107,6 +107,7 @@ window.DREAM_SETTER_CONFIG = {
   welcomeVideoUrl: 'https://files.leadconnectorhq.com/file/6b1ae72f5e55043f72a46e32/dream-setter-jack-video-v2.mp4',
   welcomeVideoType: 'mp4', // 'mp4' or 'embed'
   welcomeVideoCaptionsUrl: '', // Optional WebVTT file for an MP4.
+  welcomeVideoPoster: '', // Optional HTTPS image of Jack shown before play (16:9 JPG).
   meetingLink: '', // Optional verified generic meeting/attendee link; never an admin URL.
 };
 
@@ -139,6 +140,10 @@ window.DREAM_SETTER_CONFIG = {
       player.controls = true;
       player.playsInline = true;
       player.preload = 'metadata';
+      // iPhone Safari paints nothing until play unless there is a poster or
+      // the source asks for a start offset, so the box looked empty.
+      const posterUrl = config.welcomeVideoPoster && safeHttps(config.welcomeVideoPoster);
+      if (posterUrl) player.poster = posterUrl;
       const captionUrl = config.welcomeVideoCaptionsUrl && safeHttps(config.welcomeVideoCaptionsUrl);
       if (captionUrl) {
         const track = document.createElement('track');
@@ -147,7 +152,7 @@ window.DREAM_SETTER_CONFIG = {
       }
     }
     if (player) {
-      player.src = videoUrl;
+      player.src = (player.tagName === 'VIDEO' && !player.poster && !videoUrl.includes('#')) ? videoUrl + '#t=0.1' : videoUrl;
       mount.appendChild(player);
       mount.hidden = false;
       document.getElementById('video-placeholder').hidden = true;
